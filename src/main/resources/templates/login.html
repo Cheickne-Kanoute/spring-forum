@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Spring Forum</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="auth-shell">
+    <section class="auth-card">
+        <span class="eyebrow">Accès membre</span>
+        <h1>Connexion</h1>
+        <p>Entrez un pseudo pour rejoindre le forum et publier du contenu.</p>
+
+        <div class="alert" th:if="${param.error != null}">
+            Le pseudo est obligatoire.
+        </div>
+
+        <form class="form-stack" th:action="@{/login}" method="post">
+            <label>
+                <span>Pseudo</span>
+                <input type="text" name="username" placeholder="Votre pseudo" autocomplete="username" required>
+            </label>
+            <button class="btn btn-primary" type="submit">Entrer dans le forum</button>
+        </form>
+
+        <a class="text-link" th:href="@{/}">Retour à l’accueil</a>
+    </section>
+</main>
+</body>
+</html>

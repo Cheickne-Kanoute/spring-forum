@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring Forum</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="page-shell">
+    <section class="hero">
+        <div class="hero-copy">
+            <span class="eyebrow">Forum moderne</span>
+            <h1>Partagez des idées, publiez des posts, restez simple.</h1>
+            <p>
+                Une interface propre pour lire, créer, modifier et supprimer des publications avec Spring Boot,
+                Thymeleaf et JPA.
+            </p>
+        </div>
+        <div class="hero-card">
+            <div class="stat">
+                <span class="stat-label">Posts</span>
+                <strong th:text="${posts.size()}">0</strong>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Session</span>
+                <strong th:text="${session.user != null ? session.user.username : 'Invité'}">Invité</strong>
+            </div>
+            <div class="actions">
+                <a class="btn btn-primary" th:if="${session.user == null}" th:href="@{/login}">Se connecter</a>
+                <a class="btn btn-primary" th:if="${session.user != null}" th:href="@{/post/create}">Nouveau post</a>
+                <form th:if="${session.user != null}" th:action="@{/logout}" method="post">
+                    <button class="btn btn-ghost" type="submit">Déconnexion</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-grid">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">Dernières publications</span>
+                <h2>Le fil de discussion</h2>
+            </div>
+            <a class="btn btn-secondary" th:if="${session.user != null}" th:href="@{/post/create}">Créer un post</a>
+        </div>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(posts)}">
+            <h3>Aucun post pour le moment</h3>
+            <p>Connectez-vous puis publiez votre premier message.</p>
+        </div>
+
+        <div class="post-grid" th:if="${!#lists.isEmpty(posts)}">
+            <article class="post-card" th:each="post : ${posts}">
+                <div class="post-meta">
+                    <span th:text="${post.user.username}">Auteur</span>
+                    <span th:text="${post.publishedAt != null ? #temporals.format(post.publishedAt, 'dd MMM yyyy HH:mm') : ''}">Date</span>
+                </div>
+                <h3 th:text="${post.title}">Titre</h3>
+                <p th:text="${#strings.abbreviate(post.content, 160)}">Contenu</p>
+                <a class="post-link" th:href="@{/post/{id}(id=${post.id})}">Lire le post</a>
+            </article>
+        </div>
+    </section>
+</main>
+</body>
+</html>

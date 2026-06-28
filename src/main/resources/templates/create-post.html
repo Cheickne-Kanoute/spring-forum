@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouveau post - Spring Forum</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="page-shell">
+    <section class="editor-card">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">Éditeur</span>
+                <h1>Créer un post</h1>
+            </div>
+            <a class="text-link" th:href="@{/}">Retour</a>
+        </div>
+
+        <div class="alert" th:if="${param.error != null}">
+            Le titre et le contenu ne peuvent pas être vides.
+        </div>
+
+        <form class="form-stack" th:action="@{/post/create}" method="post">
+            <label>
+                <span>Titre</span>
+                <input type="text" name="title" placeholder="Un titre clair et court" required>
+            </label>
+            <label>
+                <span>Contenu</span>
+                <textarea name="content" rows="10" placeholder="Partagez votre idée..." required></textarea>
+            </label>
+            <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Publier</button>
+                <a class="btn btn-ghost" th:href="@{/}">Annuler</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

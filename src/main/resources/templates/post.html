@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${post.title} + ' - Spring Forum'">Post - Spring Forum</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="page-shell">
+    <section class="article-card">
+        <div class="article-header">
+            <div>
+                <span class="eyebrow">Publication</span>
+                <h1 th:text="${post.title}">Titre</h1>
+            </div>
+            <a class="text-link" th:href="@{/}">Retour</a>
+        </div>
+
+        <div class="post-meta article-meta">
+            <span th:text="${post.user.username}">Auteur</span>
+            <span th:text="${post.publishedAt != null ? #temporals.format(post.publishedAt, 'dd MMM yyyy HH:mm') : ''}">Date</span>
+        </div>
+
+        <div class="article-body" th:text="${post.content}">Contenu</div>
+
+        <div class="form-actions" th:if="${session.user != null and session.user.id == post.user.id}">
+            <a class="btn btn-secondary" th:href="@{/post/edit/{id}(id=${post.id})}">Modifier</a>
+            <form th:action="@{/post/delete/{id}(id=${post.id})}" method="post">
+                <button class="btn btn-danger" type="submit">Supprimer</button>
+            </form>
+        </div>
+    </section>
+</main>
+</body>
+</html>
